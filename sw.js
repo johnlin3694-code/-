@@ -1,4 +1,4 @@
-const CACHE_NAME = "thaingoo-anapana-v1";
+const CACHE_NAME = "thaingoo-anapana-v2";
 const ASSETS = [
   "./",
   "./index.html",
