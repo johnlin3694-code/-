@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>သဲအင်းဂူ အာနာပါန</title>
+  <style>
+    :root {
+      --bg-top: #09131f;
+      --bg-mid: #0d1d29;
+      --bg-bot: #07111a;
+      --card: rgba(20, 34, 48, 0.88);
+      --card-border: rgba(148, 178, 198, 0.18);
+      --text: #f3f6f8;
+      --muted: #9eb3c2;
+      --gold: #f0d797;
+      --gold-soft: #ffe8a3;
+      --green-1: #239b56;
+      --green-2: #167a41;
+      --red-1: #d43832;
+      --red-2: #a8231f;
+      --teal-btn-bg: rgba(19, 86, 118, 0.45);
+      --teal-btn-border: #3fa9d1;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "Myanmar Sangam MN", "Noto Sans Myanmar", "Segoe UI", sans-serif;
+    }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background:
+        radial-gradient(circle at 50% 24%, rgba(56, 112, 92, 0.24) 0%, rgba(13, 29, 41, 0) 42%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
+      color: var(--text);
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      padding: 14px 14px 28px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Header */
+    .header {
+      display: grid;
+      grid-template-columns: 44px 1fr 44px;
+      align-items: center;
+      padding: 4px 0 2px;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 0;
+      background: transparent;
+      color: #d8e3ea;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .icon-btn:active {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .header-title {
+      margin: 0;
+      text-align: center;
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      color: var(--gold);
+      text-shadow: 0 2px 12px rgba(240, 215, 151, 0.25);
+    }
+
+    /* Glowing Buddha + Bodhi Leaf Stage */
+    .hero-stage {
+      position: relative;
+      width: 296px;
+      height: 296px;
+      margin: 2px auto 0;
+      display: grid;
+      place-items: center;
+    }
+
+    .outer-glow {
+      position: absolute;
+      inset: 6px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 232, 163, 0.22) 0%, rgba(162, 208, 128, 0.14) 48%, rgba(255, 232, 163, 0) 72%);
+      opacity: 0.55;
+      transform: scale(0.96);
+      filter: blur(12px);
+      pointer-events: none;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .halo-ring {
+      position: absolute;
+      inset: 14px;
+      border-radius: 50%;
+      border: 3.5px solid #e9d39a;
+      box-shadow:
+        0 0 18px rgba(255, 224, 138, 0.55),
+        inset 0 0 22px rgba(255, 224, 138, 0.25);
+      opacity: 0.85;
+      pointer-events: none;
+      transition: box-shadow 0.4s ease, opacity 0.4s ease;
+    }
+
+    .hero-svg {
+      position: relative;
+      z-index: 2;
+      width: 248px;
+      height: 248px;
+      overflow: visible;
+    }
+
+    .leaf-core-glow {
+      opacity: 0.55;
+      transform-origin: 150px 118px;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    /* Breath Pulse States (No Text) */
+    .hero-stage.is-inhale .outer-glow {
+      animation: ringInhale var(--phase-dur, 0.6s) ease-in-out forwards;
+    }
+    .hero-stage.is-inhale .halo-ring {
+      animation: borderInhale var(--phase-dur, 0.6s) ease-in-out forwards;
+    }
+    .hero-stage.is-inhale .leaf-core-glow {
+      animation: coreInhale var(--phase-dur, 0.6s) ease-in-out forwards;
+    }
+
+    .hero-stage.is-exhale .outer-glow {
+      animation: ringExhale var(--phase-dur, 0.6s) ease-in-out forwards;
+    }
+    .hero-stage.is-exhale .halo-ring {
+      animation: borderExhale var(--phase-dur, 0.6s) ease-in-out forwards;
+    }
+    .hero-stage.is-exhale .leaf-core-glow {
+      animation: coreExhale var(--phase-dur, 0.6s) ease-in-out forwards;
+    }
+
+    @keyframes ringInhale {
+      0%   { opacity: 0.28; transform: scale(0.92); }
+      100% { opacity: 0.98; transform: scale(1.08); }
+    }
+    @keyframes ringExhale {
+      0%   { opacity: 0.98; transform: scale(1.08); }
+      100% { opacity: 0.24; transform: scale(0.91); }
+    }
+
+    @keyframes borderInhale {
+      0%   { opacity: 0.48; box-shadow: 0 0 8px rgba(255,224,138,0.22), inset 0 0 10px rgba(255,224,138,0.12); }
+      100% { opacity: 1;    box-shadow: 0 0 36px rgba(255,232,148,0.95), 0 0 60px rgba(255,214,102,0.55), inset 0 0 36px rgba(255,232,148,0.48); }
+    }
+    @keyframes borderExhale {
+      0%   { opacity: 1;    box-shadow: 0 0 36px rgba(255,232,148,0.95), 0 0 60px rgba(255,214,102,0.55), inset 0 0 36px rgba(255,232,148,0.48); }
+      100% { opacity: 0.42; box-shadow: 0 0 6px rgba(255,224,138,0.16), inset 0 0 8px rgba(255,224,138,0.08); }
+    }
+
+    @keyframes coreInhale {
+      0%   { opacity: 0.22; transform: scale(0.86); }
+      100% { opacity: 1;    transform: scale(1.16); }
+    }
+    @keyframes coreExhale {
+      0%   { opacity: 1;    transform: scale(1.16); }
+      100% { opacity: 0.18; transform: scale(0.84); }
+    }
+
+    /* Main Timer */
+    .main-timer {
+      text-align: center;
+      font-size: 3.15rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.05;
+      margin: 2px 0 4px;
+      color: #f7f4eb;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Primary Controls */
+    .primary-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .btn-main {
+      border: 0;
+      border-radius: 14px;
+      padding: 13px 12px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), 0 6px 14px rgba(0,0,0,0.3);
+    }
+
+    .btn-main:active {
+      transform: scale(0.98);
+    }
+
+    .btn-start {
+      background: linear-gradient(180deg, var(--green-1) 0%, var(--green-2) 100%);
+    }
+
+    .btn-stop {
+      background: linear-gradient(180deg, var(--red-1) 0%, var(--red-2) 100%);
+    }
+
+    /* Panel Cards */
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 11px 14px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+
+    /* Volume Bar */
+    .volume-panel {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+    }
+
+    .vol-icon {
+      color: #c5d5e0;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ffffff 0%, #ffffff var(--vol-pct, 85%), rgba(255,255,255,0.22) var(--vol-pct, 85%));
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.45);
+      cursor: pointer;
+    }
+
+    /* Minutes Input Panel */
+    .minutes-panel {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .panel-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #e9f0f4;
+    }
+
+    .minutes-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .min-input {
+      width: 122px;
+      border-radius: 12px;
+      border: 1px solid rgba(158, 179, 194, 0.32);
+      background: rgba(9, 18, 28, 0.72);
+      color: #ffffff;
+      font-size: 1.15rem;
+      font-weight: 600;
+      text-align: center;
+      padding: 8px 10px;
+      font-variant-numeric: tabular-nums;
+      outline: none;
+    }
+
+    .set-btn {
+      min-width: 108px;
+      border-radius: 12px;
+      border: 1.5px solid var(--teal-btn-border);
+      background: var(--teal-btn-bg);
+      color: #e8f7fc;
+      font-size: 1.02rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      cursor: pointer;
+    }
+
+    .set-btn:active {
+      background: rgba(63, 169, 209, 0.35);
+    }
+
+    /* Breath Speed Split Panel */
+    .speed-panel {
+      display: grid;
+      grid-template-columns: 1fr 1px 1fr;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 10px;
+    }
+
+    .divider-v {
+      width: 1px;
+      height: 54px;
+      background: rgba(158, 179, 194, 0.25);
+    }
+
+    .speed-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .speed-label {
+      font-size: 0.9rem;
+      color: #e1ebf1;
+      white-space: nowrap;
+    }
+
+    .speed-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 132px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid rgba(158, 179, 194, 0.32);
+      background: rgba(9, 18, 28, 0.65);
+      padding: 0 6px;
+    }
+
+    .step-btn {
+      width: 28px;
+      height: 28px;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: #c8dae6;
+      font-size: 1.25rem;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .step-btn:active {
+      background: rgba(255,255,255,0.12);
+    }
+
+    .speed-num {
+      width: 50px;
+      border: 0;
+      background: transparent;
+      color: #ffffff;
+      text-align: center;
+      font-size: 1.05rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      outline: none;
+    }
+
+    /* Sound Select Panel */
+    .sound-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 9px;
+      padding: 12px 14px;
+    }
+
+    .sound-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: #eaf1f5;
+    }
+
+    .sound-select-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    .sound-select {
+      width: 100%;
+      appearance: none;
+      -webkit-appearance: none;
+      border-radius: 12px;
+      border: 1px solid rgba(158, 179, 194, 0.35);
+      background: rgba(9, 18, 28, 0.65);
+      color: #f3f6f8;
+      font-size: 0.96rem;
+      padding: 9px 36px 9px 14px;
+      outline: none;
+      text-align: center;
+      text-align-last: center;
+    }
+
+    .select-chevron {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      color: #c2d4df;
+    }
+
+    /* Modals & Drawer */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 8, 14, 0.78);
+      backdrop-filter: blur(4px);
+      display: none;
+      place-items: center;
+      padding: 18px;
+      z-index: 60;
+    }
+
+    .backdrop.open {
+      display: grid;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 370px;
+      max-height: 85vh;
+      overflow-y: auto;
+      background: #10202e;
+      border: 1px solid rgba(240, 215, 151, 0.28);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .modal-head h2 {
+      margin: 0;
+      font-size: 1.2rem;
+      color: var(--gold);
+    }
+
+    .close-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.06);
+      color: #e2ecf2;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .total-summary {
+      background: rgba(8, 17, 26, 0.85);
+      border: 1px solid rgba(240, 215, 151, 0.28);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .total-summary .label {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .total-summary .value {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--gold);
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .edit-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .field input {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid rgba(158, 179, 194, 0.32);
+      background: #08121c;
+      color: #fff;
+      padding: 9px 10px;
+      font-size: 1rem;
+      text-align: center;
+    }
+
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-save {
+      background: var(--green-1);
+      color: #fff;
+      border: 0;
+      border-radius: 10px;
+      padding: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-reset {
+      background: var(--red-1);
+      color: #fff;
+      border: 0;
+      border-radius: 10px;
+      padding: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 210px;
+      overflow-y: auto;
+    }
+
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(8, 17, 26, 0.65);
+      border: 1px solid rgba(158, 179, 194, 0.14);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.88rem;
+    }
+
+    .history-empty {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 10px 0;
+    }
+
+    .info-text {
+      font-size: 0.97rem;
+      line-height: 1.72;
+      color: #e8f0f5;
+    }
+
+    .info-text p {
+      margin: 0 0 10px;
+    }
+
+    .info-list {
+      margin: 6px 0 14px;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .info-credit {
+      margin-top: 8px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      text-align: center;
+      color: var(--gold);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Top Header -->
+    <header class="header">
+      <button class="icon-btn" id="menuBtn" type="button" aria-label="မှတ်တမ်းကြည့်ရန်">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="4" y1="6.5" x2="20" y2="6.5"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17.5" x2="20" y2="17.5"></line>
+        </svg>
+      </button>
+
+      <h1 class="header-title">သဲအင်းဂူ အာနာပါန</h1>
+
+      <button class="icon-btn" id="infoBtn" type="button" aria-label="အက်ပ်အကြောင်း">
+        <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="9.5"></circle>
+          <line x1="12" y1="10.5" x2="12" y2="16"></line>
+          <circle cx="12" cy="7.5" r="0.8" fill="currentColor"></circle>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Buddha & Bodhi Leaf Glow Stage (No text inside during breathing) -->
+    <section class="hero-stage" id="heroStage" aria-label="တရားထိုင် အလင်းပြကွက်">
+      <div class="outer-glow"></div>
+      <div class="halo-ring"></div>
+
+      <svg class="hero-svg" viewBox="0 0 300 300" aria-hidden="true">
+        <defs>
+          <radialGradient id="leafInnerGlow" cx="50%" cy="42%" r="48%">
+            <stop offset="0%" stop-color="#fff8d6" stop-opacity="1" />
+            <stop offset="32%" stop-color="#ffe082" stop-opacity="0.85" />
+            <stop offset="68%" stop-color="#9ecb6d" stop-opacity="0.28" />
+            <stop offset="100%" stop-color="#4e7d4a" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="leafGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#98c96b" />
+            <stop offset="45%" stop-color="#5a914b" />
+            <stop offset="100%" stop-color="#2c5335" />
+          </linearGradient>
+          <linearGradient id="lotusGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#9ac99b" />
+            <stop offset="100%" stop-color="#254745" />
+          </linearGradient>
+        </defs>
+
+        <!-- Bodhi Leaf -->
+        <path d="M150 18 C153 46, 175 68, 204 88 C236 111, 244 156, 224 196 C206 232, 176 250, 150 256 C124 250, 94 232, 76 196 C56 156, 64 111, 96 88 C125 68, 147 46, 150 18 Z"
+              fill="url(#leafGrad)" stroke="#d9e7a3" stroke-width="1.4" opacity="0.92" />
+
+        <!-- Leaf Veins -->
+        <g stroke="#e8f3b9" stroke-width="1.1" fill="none" opacity="0.45">
+          <path d="M150 28 L150 246" />
+          <path d="M150 78 Q128 86 106 108" />
+          <path d="M150 78 Q172 86 194 108" />
+          <path d="M150 112 Q122 122 92 146" />
+          <path d="M150 112 Q178 122 208 146" />
+          <path d="M150 148 Q120 158 88 184" />
+          <path d="M150 148 Q180 158 212 184" />
+          <path d="M150 184 Q124 196 100 218" />
+          <path d="M150 184 Q176 196 200 218" />
+        </g>
+
+        <!-- Glowing Yellow Center on Leaf Behind Buddha -->
+        <g class="leaf-core-glow" id="leafCoreGlow">
+          <circle cx="150" cy="118" r="66" fill="url(#leafInnerGlow)" />
+          <circle cx="150" cy="108" r="28" fill="#fff6cc" opacity="0.65" />
+          <circle cx="122" cy="112" r="3" fill="#fff4bd" opacity="0.9" />
+          <circle cx="178" cy="112" r="3" fill="#fff4bd" opacity="0.9" />
+          <circle cx="108" cy="142" r="2.2" fill="#ffefb0" opacity="0.85" />
+          <circle cx="192" cy="140" r="2.4" fill="#ffefb0" opacity="0.85" />
+          <circle cx="130" cy="84" r="2" fill="#fff4bd" opacity="0.8" />
+          <circle cx="172" cy="86" r="2" fill="#fff4bd" opacity="0.8" />
+        </g>
+
+        <!-- Lotus Base -->
+        <g fill="url(#lotusGrad)" stroke="#d9ebd4" stroke-width="1" opacity="0.95">
+          <path d="M150 264 C136 244, 134 226, 150 214 C166 226, 164 244, 150 264 Z" />
+          <path d="M138 262 C116 246, 108 228, 120 218 C132 224, 140 242, 138 262 Z" />
+          <path d="M162 262 C184 246, 192 228, 180 218 C168 224, 160 242, 162 262 Z" />
+          <path d="M122 259 C94 248, 82 232, 92 222 C108 226, 120 240, 122 259 Z" />
+          <path d="M178 259 C206 248, 218 232, 208 222 C192 226, 180 240, 178 259 Z" />
+          <path d="M104 256 C78 248, 66 238, 72 229 C88 230, 102 242, 104 256 Z" />
+          <path d="M196 256 C222 248, 234 238, 228 229 C212 230, 198 242, 196 256 Z" />
+        </g>
+
+        <!-- Buddha Silhouette with Golden Outline -->
+        <g fill="#12212c" stroke="#f0d998" stroke-width="2.1" stroke-linejoin="round">
+          <!-- Ushnisha -->
+          <path d="M142 84 C142 74, 158 74, 158 84" />
+          <!-- Flame / Top point -->
+          <path d="M150 68 C147 73, 148 77, 150 79 C152 77, 153 73, 150 68 Z" fill="#f7e2a3" stroke="none" />
+          <!-- Head & Ears -->
+          <path d="M135 104 C135 88, 165 88, 165 104 C168 104, 169 112, 165 117 C163 125, 157 130, 150 130 C143 130, 137 125, 135 117 C131 112, 132 104, 135 104 Z" />
+          <!-- Torso & Shoulders -->
+          <path d="M141 130 L121 140 C110 147, 105 164, 103 184 C101 198, 100 207, 110 210 C128 214, 172 214, 190 210 C200 207, 199 198, 197 184 C195 164, 190 147, 179 140 L159 130 Z" />
+          <!-- Legs in Lotus Pose -->
+          <path d="M98 212 C84 218, 79 232, 94 236 C118 242, 182 242, 206 236 C221 232, 216 218, 202 212 C182 204, 118 204, 98 212 Z" />
+          <!-- Robe Folds -->
+          <path d="M135 135 C144 152, 162 172, 180 184" fill="none" stroke="#e9cf89" stroke-width="1.3" opacity="0.85" />
+          <path d="M126 144 C138 164, 158 182, 176 194" fill="none" stroke="#e9cf89" stroke-width="1.2" opacity="0.7" />
+          <!-- Hands in Dhyana Mudra -->
+          <path d="M134 202 C142 197, 158 197, 166 202 C164 210, 136 210, 134 202 Z" fill="#182b38" stroke="#f0d998" stroke-width="1.5" />
+        </g>
+      </svg>
+    </section>
+
+    <!-- Countdown Timer -->
+    <div class="main-timer" id="timeLeft">60:00</div>
+
+    <!-- Start / Stop Buttons -->
+    <div class="primary-controls">
+      <button class="btn-main btn-start" id="startBtn" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <circle cx="12" cy="5.5" r="2.2"></circle>
+          <path d="M12 8.5c-2.6 0-4.2 1.8-4.5 4.2L5 15.8c-.6.8 0 2 1 2h4.2l1.8-1 1.8 1H18c1 0 1.6-1.2 1-2l-2.5-3.1c-.3-2.4-1.9-4.2-4.5-4.2z"></path>
+        </svg>
+        <span>စတင်မည်</span>
+      </button>
+
+      <button class="btn-main btn-stop" id="stopBtn" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.5"></circle>
+          <rect x="8.8" y="8.2" width="2.3" height="7.6" rx="0.8" fill="#a8231f"></rect>
+          <rect x="12.9" y="8.2" width="2.3" height="7.6" rx="0.8" fill="#a8231f"></rect>
+        </svg>
+        <span>ရပ်မည်</span>
+      </button>
+    </div>
+
+    <!-- Volume Slider -->
+    <div class="panel volume-panel">
+      <span class="vol-icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"></polygon>
+          <path d="M15.5 8.5a5 5 0 0 1 0 7"></path>
+          <path d="M18.8 5.8a9 9 0 0 1 0 12.4"></path>
+        </svg>
+      </span>
+      <input type="range" id="volume" min="0" max="1" step="0.01" value="0.85" aria-label="အသံအတိုးအကျယ်" />
+    </div>
+
+    <!-- Minutes Input -->
+    <div class="panel minutes-panel">
+      <div class="panel-title">မိနစ် ရိုက်ထည့်ရန်</div>
+      <div class="minutes-row">
+        <input type="text" class="min-input" id="customMinutes" value="60:00" inputmode="numeric" aria-label="မိနစ်" />
+        <button class="set-btn" id="applyMinBtn" type="button">သတ်မှတ်</button>
+      </div>
+    </div>
+
+    <!-- Inhale / Exhale Controls -->
+    <div class="panel speed-panel">
+      <div class="speed-col">
+        <div class="speed-label">ရှူသွင်း (0.1-10.0s)</div>
+        <div class="speed-pill">
+          <button class="step-btn" id="inMinusBtn" type="button" aria-label="ရှူသွင်း လျှော့ရန်">−</button>
+          <input type="number" class="speed-num" id="inhaleSec" min="0.1" max="10.0" step="0.1" value="0.6" />
+          <button class="step-btn" id="inPlusBtn" type="button" aria-label="ရှူသွင်း တိုးရန်">+</button>
+        </div>
+      </div>
+
+      <div class="divider-v"></div>
+
+      <div class="speed-col">
+        <div class="speed-label">ရှူထုတ် (0.1-10.0s)</div>
+        <div class="speed-pill" style="justify-content:center;">
+          <input type="number" class="speed-num" id="exhaleSec" min="0.1" max="10.0" step="0.1" value="0.6" style="width:78px;" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Breathing Sound Type -->
+    <div class="panel sound-panel">
+      <div class="sound-header">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9eb3c2" stroke-width="2" stroke-linecap="round">
+          <line x1="4" y1="10" x2="4" y2="14"></line>
+          <line x1="8" y1="6" x2="8" y2="18"></line>
+          <line x1="12" y1="3" x2="12" y2="21"></line>
+          <line x1="16" y1="7" x2="16" y2="17"></line>
+          <line x1="20" y1="10" x2="20" y2="14"></line>
+        </svg>
+        <span>အသက်ရှူသံအမျိုးအစား</span>
+      </div>
+
+      <div class="sound-select-wrap">
+        <select class="sound-select" id="soundStyle" aria-label="အသက်ရှူသံအမျိုးအစား">
+          <option value="nasal">၁။ ညင်သာသော နှာခေါင်းလေသံ</option>
+          <option value="hiss" selected>၂။ ရှူးရှဲ ကြည်လင်ပြတ်သားသော</option>
+          <option value="rush">၃။ ရူးရှဲ လေးနက်သော လေအားသံ</option>
+          <option value="whisper">၄။ လေရှိုက်သံ ပေါ့ပါးသော</option>
+          <option value="pulse">၅။ လေဖိအားသံ နှာသီးဝ</option>
+        </select>
+        <span class="select-chevron">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Left Menu Modal: Meditation History & Total Hours/Minutes -->
+  <div class="backdrop" id="historyModal" role="dialog" aria-modal="true" aria-labelledby="historyTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="historyTitle">တရားထိုင်ချိန် မှတ်တမ်း</h2>
+        <button class="close-btn" id="closeHistoryBtn" type="button" aria-label="ပိတ်မည်">×</button>
+      </div>
+
+      <div class="total-summary">
+        <div class="label">စုစုပေါင်း တရားထိုင်ခဲ့သည့် အချိန်</div>
+        <div class="value" id="totalLoggedDisplay">0 နာရီ 0 မိနစ်</div>
+      </div>
+
+      <div class="edit-grid">
+        <div class="field">
+          <label for="editHours">နာရီ ပြင်ရန်</label>
+          <input type="number" id="editHours" min="0" max="9999" step="1" value="0" />
+        </div>
+        <div class="field">
+          <label for="editMinutes">မိနစ် ပြင်ရန် (0-59)</label>
+          <input type="number" id="editMinutes" min="0" max="59" step="1" value="0" />
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-save" id="saveTotalBtn" type="button">သိမ်းမည်</button>
+        <button class="btn-reset" id="resetTotalBtn" type="button">Reset</button>
+      </div>
+
+      <div style="font-size:0.9rem; color:var(--muted); margin-top:2px;">နောက်ဆုံး မှတ်တမ်းများ</div>
+      <div class="history-list" id="historyList"></div>
+    </div>
+  </div>
+
+  <!-- Right Info Modal: App Purpose -->
+  <div class="backdrop" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="infoTitle">သဲအင်းဂူ အာနာပါန</h2>
+        <button class="close-btn" id="closeInfoBtn" type="button" aria-label="ပိတ်မည်">×</button>
+      </div>
+
+      <div class="info-text">
+        <p>ဒီ web app ဟာ အသက်ရှူသွင်း/ရှူထုတ် အရှိန်၊ အသံပုံစံနဲ့ အချိန်မှတ်တမ်းတွေကို ကိုယ်တိုင်ချိန်ညှိပြီး နေ့စဉ်တရားထိုင်နိုင်အောင် ဖန်တီးထားတဲ့ ရိုးရှင်းတဲ့ အထောက်အကူပြု ကိရိယာတစ်ခု ဖြစ်ပါတယ်။</p>
+        <p>အာနာပါန တရားကို မှန်မှန်ပွားများခြင်းဖြင့်—</p>
+        <ul class="info-list">
+          <li>စိတ်တည်ငြိမ်ပြီး အာရုံစူးစိုက်မှု ပိုကောင်းလာခြင်း</li>
+          <li>စိတ်ဖိစီးမှုနဲ့ စိုးရိမ်ပူပန်မှုများ လျော့ပါးသက်သာခြင်း</li>
+          <li>လက်ရှိအသက်ရှူမှုအပေါ် သတိပိုကပ်ပြီး နေ့စဉ်ဘဝမှာ စိတ်အေးချမ်းမှု ရရှိခြင်း စတဲ့ အကျိုးကျေးဇူးတွေကို ရရှိနိုင်ပါတယ်။</li>
+        </ul>
+      </div>
+
+      <div class="info-credit">Created by Aung Lin Oo</div>
+    </div>
+  </div>
+
+  <script>
+    const SETTINGS_KEY = "thaingoo_ui_settings_v5";
+    const LOG_KEY = "thaingoo_total_seconds_v1";
+    const HISTORY_KEY = "thaingoo_session_history_v1";
+
+    const PROFILES = {
+      nasal:   { inFreq: 1350, inQ: 1.4, inGain: 0.45, outFreq: 680,  outQ: 1.8, outGain: 0.65 },
+      hiss:    { inFreq: 2600, inQ: 1.1, inGain: 0.22, outFreq: 1750, outQ: 1.2, outGain: 0.36 },
+      rush:    { inFreq: 1150, inQ: 1.0, inGain: 0.50, outFreq: 520,  outQ: 1.3, outGain: 0.78 },
+      whisper: { inFreq: 1900, inQ: 1.2, inGain: 0.42, outFreq: 1100, outQ: 1.5, outGain: 0.58 },
+      pulse:   { inFreq: 980,  inQ: 1.9, inGain: 0.48, outFreq: 440,  outQ: 2.2, outGain: 0.68 }
+    };
+
+    let totalSec = 60 * 60;
+    let remainingSec = totalSec;
+    let sessionElapsedSec = 0;
+    let totalLoggedSec = Math.max(0, Number(localStorage.getItem(LOG_KEY) || 0));
+    let sessionHistory = [];
+    let running = false;
+    let ctx = null, masterGain = null, noiseBuffer = null, tickId = null, cycleTimer = null;
+
+    const el = (id) => document.getElementById(id);
+
+    try {
+      sessionHistory = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
+      if (!Array.isArray(sessionHistory)) sessionHistory = [];
+    } catch (_) {
+      sessionHistory = [];
+    }
+
+    function fmtMMSS(s) {
+      const safe = Math.max(0, Math.floor(s));
+      return `${String(Math.floor(safe / 60)).padStart(2, "0")}:${String(safe % 60).padStart(2, "0")}`;
+    }
+
+    function fmtTotalHM(sec) {
+      const totalMins = Math.floor(Math.max(0, sec) / 60);
+      const hrs = Math.floor(totalMins / 60);
+      const mins = totalMins % 60;
+      return `${hrs} နာရီ ${mins} မိနစ်`;
+    }
+
+    function clampBreath(v) {
+      const n = Number(v);
+      if (!Number.isFinite(n)) return 0.6;
+      return Math.max(0.1, Math.min(10.0, Math.round(n * 10) / 10));
+    }
+
+    function parseMinutesInput(raw) {
+      const text = String(raw || "").trim();
+      if (!text) return 60;
+      if (text.includes(":")) {
+        const parts = text.split(":");
+        const m = Math.max(0, parseInt(parts[0], 10) || 0);
+        const s = Math.max(0, Math.min(59, parseInt(parts[1], 10) || 0));
+        return Math.max(1, Math.min(999, m + Math.round(s / 60)));
+      }
+      return Math.max(1, Math.min(999, Math.round(Number(text) || 60)));
+    }
+
+    function updateVolumeUI() {
+      const vol = Number(el("volume").value);
+      el("volume").style.setProperty("--vol-pct", `${Math.round(vol * 100)}%`);
+      if (masterGain && ctx) {
+        masterGain.gain.setTargetAtTime(Math.max(0.01, vol), ctx.currentTime, 0.03);
+      }
+    }
+
+    function saveSettings() {
+      const payload = {
+        minutes: Math.max(1, Math.round(totalSec / 60)),
+        soundStyle: el("soundStyle").value,
+        inhaleSec: clampBreath(el("inhaleSec").value),
+        exhaleSec: clampBreath(el("exhaleSec").value),
+        volume: Number(el("volume").value)
+      };
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify(payload));
+    }
+
+    function loadSettings() {
+      try {
+        const raw = localStorage.getItem(SETTINGS_KEY);
+        if (!raw) return;
+        const s = JSON.parse(raw);
+        if (s.soundStyle && PROFILES[s.soundStyle]) el("soundStyle").value = s.soundStyle;
+        el("inhaleSec").value = clampBreath(s.inhaleSec ?? 0.6).toFixed(1);
+        el("exhaleSec").value = clampBreath(s.exhaleSec ?? 0.6).toFixed(1);
+        if (typeof s.volume === "number") el("volume").value = Math.max(0, Math.min(1, s.volume));
+        setMinutes(s.minutes ?? 60, false);
+      } catch (_) {}
+    }
+
+    function setMinutes(mins, shouldSave = true) {
+      const clean = Math.max(1, Math.min(999, Math.round(Number(mins) || 60)));
+      totalSec = clean * 60;
+      remainingSec = totalSec;
+      el("customMinutes").value = fmtMMSS(totalSec);
+      el("timeLeft").textContent = fmtMMSS(remainingSec);
+      if (shouldSave) saveSettings();
+    }
+
+    function commitSessionElapsed() {
+      if (sessionElapsedSec > 0) {
+        const elapsed = sessionElapsedSec;
+        totalLoggedSec += elapsed;
+        sessionElapsedSec = 0;
+        localStorage.setItem(LOG_KEY, String(totalLoggedSec));
+
+        const now = new Date();
+        const dateStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")} ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+        sessionHistory.unshift({ date: dateStr, sec: elapsed });
+        if (sessionHistory.length > 50) sessionHistory.length = 50;
+        localStorage.setItem(HISTORY_KEY, JSON.stringify(sessionHistory));
+      }
+      renderHistory();
+    }
+
+    function renderHistory() {
+      const totalNow = totalLoggedSec + sessionElapsedSec;
+      el("totalLoggedDisplay").textContent = fmtTotalHM(totalNow);
+      const totalMins = Math.floor(totalNow / 60);
+      el("editHours").value = Math.floor(totalMins / 60);
+      el("editMinutes").value = totalMins % 60;
+
+      const list = el("historyList");
+      if (!sessionHistory.length) {
+        list.innerHTML = `<div class="history-empty">မှတ်တမ်း မရှိသေးပါ</div>`;
+        return;
+      }
+      list.innerHTML = sessionHistory.map((item) => {
+        const m = Math.floor(item.sec / 60);
+        const s = item.sec % 60;
+        return `<div class="history-item"><span>${item.date}</span><strong style="color:var(--gold)">${m} မိနစ် ${s} စက္ကန့်</strong></div>`;
+      }).join("");
+    }
+
+    function setVisualPhase(phase, dur) {
+      const stage = el("heroStage");
+      stage.style.setProperty("--phase-dur", `${dur}s`);
+      stage.classList.remove("is-inhale", "is-exhale");
+      void stage.offsetWidth;
+      if (phase === "in") stage.classList.add("is-inhale");
+      if (phase === "out") stage.classList.add("is-exhale");
+    }
+
+    async function ensureAudio() {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!ctx) {
+        ctx = new AudioCtx();
+        const length = ctx.sampleRate * 4;
+        noiseBuffer = ctx.createBuffer(1, length, ctx.sampleRate);
+        const data = noiseBuffer.getChannelData(0);
+        let b0 = 0, b1 = 0, b2 = 0, prev = 0;
+        for (let i = 0; i < length; i++) {
+          const white = Math.random() * 2 - 1;
+          b0 = 0.99765 * b0 + white * 0.099046;
+          b1 = 0.96300 * b1 + white * 0.2965164;
+          b2 = 0.57000 * b2 + white * 1.0526913;
+          const pink = (b0 + b1 + b2 + white * 0.1848) * 0.22;
+          const sample = pink * 0.7 + (pink - prev) * 0.6;
+          prev = pink;
+          data[i] = Math.max(-1, Math.min(1, sample));
+        }
+        masterGain = ctx.createGain();
+        masterGain.gain.value = Math.max(0.01, Number(el("volume").value));
+        masterGain.connect(ctx.destination);
+      }
+      if (ctx.state === "suspended") await ctx.resume();
+    }
+
+    function playBreath(phase) {
+      if (!ctx || !running) return;
+      const style = el("soundStyle").value;
+      const p = PROFILES[style];
+      const dur = clampBreath(phase === "in" ? el("inhaleSec").value : el("exhaleSec").value);
+      const now = ctx.currentTime;
+
+      setVisualPhase(phase, dur);
+
+      const src = ctx.createBufferSource();
+      src.buffer = noiseBuffer;
+      src.loop = true;
+
+      const highpass = ctx.createBiquadFilter();
+      highpass.type = "highpass";
+      highpass.frequency.value = phase === "in" ? 240 : 120;
+
+      const formant = ctx.createBiquadFilter();
+      formant.type = "bandpass";
+      formant.Q.value = phase === "in" ? p.inQ : p.outQ;
+
+      const env = ctx.createGain();
+      const vol = Math.max(0.15, Number(el("volume").value));
+      const attack = Math.min(dur * 0.25, 0.14);
+      const release = Math.min(dur * 0.35, 0.18);
+
+      if (style === "hiss") {
+        if (phase === "in") {
+          formant.frequency.setValueAtTime(p.inFreq * 0.72, now);
+          formant.frequency.exponentialRampToValueAtTime(p.inFreq * 1.28, now + dur * 0.8);
+          env.gain.setValueAtTime(0.002, now);
+          env.gain.linearRampToValueAtTime(p.inGain * vol * 1.4, now + Math.min(dur * 0.35, 0.35));
+          env.gain.linearRampToValueAtTime(0.001, now + dur);
+        } else {
+          formant.frequency.setValueAtTime(p.outFreq * 1.15, now);
+          formant.frequency.exponentialRampToValueAtTime(p.outFreq * 0.58, now + dur);
+          env.gain.setValueAtTime(0.002, now);
+          env.gain.linearRampToValueAtTime(p.outGain * vol * 1.4, now + Math.min(dur * 0.2, 0.25));
+          env.gain.linearRampToValueAtTime(0.001, now + dur);
+        }
+      } else {
+        formant.frequency.setValueAtTime(phase === "in" ? p.inFreq : p.outFreq, now);
+        const peak = Math.max(0.12, (phase === "in" ? p.inGain : p.outGain) * vol);
+        env.gain.setValueAtTime(0.002, now);
+        env.gain.linearRampToValueAtTime(peak, now + attack);
+        env.gain.setValueAtTime(peak, now + Math.max(attack, dur - release));
+        env.gain.linearRampToValueAtTime(0.001, now + dur);
+      }
+
+      src.connect(highpass);
+      highpass.connect(formant);
+      formant.connect(env);
+      env.connect(masterGain);
+
+      src.start(now);
+      src.stop(now + dur + 0.03);
+
+      cycleTimer = setTimeout(() => {
+        if (running) playBreath(phase === "in" ? "out" : "in");
+      }, dur * 1000);
+    }
+
+    function playBell() {
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(528, now);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.28, now + 0.05);
+      gain.gain.linearRampToValueAtTime(0.0001, now + 2.2);
+      osc.connect(gain);
+      gain.connect(masterGain);
+      osc.start(now);
+      osc.stop(now + 2.3);
+    }
+
+    async function startSession() {
+      if (running) return;
+      await ensureAudio();
+      running = true;
+      sessionElapsedSec = 0;
+      playBreath("in");
+
+      tickId = setInterval(() => {
+        sessionElapsedSec += 1;
+        if (remainingSec <= 1) {
+          remainingSec = 0;
+          el("timeLeft").textContent = "00:00";
+          commitSessionElapsed();
+          playBell();
+          stopSession();
+          return;
+        }
+        remainingSec -= 1;
+        el("timeLeft").textContent = fmtMMSS(remainingSec);
+      }, 1000);
+    }
+
+    function stopSession() {
+      running = false;
+      clearInterval(tickId);
+      clearTimeout(cycleTimer);
+      commitSessionElapsed();
+      el("heroStage").classList.remove("is-inhale", "is-exhale");
+    }
+
+    /* Events */
+    el("startBtn").addEventListener("click", startSession);
+    el("stopBtn").addEventListener("click", stopSession);
+
+    el("applyMinBtn").addEventListener("click", () => {
+      setMinutes(parseMinutesInput(el("customMinutes").value), true);
+    });
+    el("customMinutes").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") setMinutes(parseMinutesInput(el("customMinutes").value), true);
+    });
+
+    el("inMinusBtn").addEventListener("click", () => {
+      el("inhaleSec").value = clampBreath(Number(el("inhaleSec").value) - 0.1).toFixed(1);
+      saveSettings();
+    });
+    el("inPlusBtn").addEventListener("click", () => {
+      el("inhaleSec").value = clampBreath(Number(el("inhaleSec").value) + 0.1).toFixed(1);
+      saveSettings();
+    });
+    ["inhaleSec", "exhaleSec"].forEach((id) => {
+      el(id).addEventListener("change", () => {
+        el(id).value = clampBreath(el(id).value).toFixed(1);
+        saveSettings();
+      });
+    });
+
+    el("soundStyle").addEventListener("change", saveSettings);
+    el("volume").addEventListener("input", () => {
+      updateVolumeUI();
+      saveSettings();
+    });
+
+    /* Modals */
+    el("menuBtn").addEventListener("click", () => {
+      renderHistory();
+      el("historyModal").classList.add("open");
+    });
+    el("closeHistoryBtn").addEventListener("click", () => el("historyModal").classList.remove("open"));
+    el("historyModal").addEventListener("click", (e) => {
+      if (e.target === el("historyModal")) el("historyModal").classList.remove("open");
+    });
+
+    el("saveTotalBtn").addEventListener("click", () => {
+      const h = Math.max(0, Math.min(9999, Math.floor(Number(el("editHours").value) || 0)));
+      const m = Math.max(0, Math.min(59, Math.floor(Number(el("editMinutes").value) || 0)));
+      totalLoggedSec = (h * 60 + m) * 60;
+      sessionElapsedSec = 0;
+      localStorage.setItem(LOG_KEY, String(totalLoggedSec));
+      renderHistory();
+    });
+
+    el("resetTotalBtn").addEventListener("click", () => {
+      totalLoggedSec = 0;
+      sessionElapsedSec = 0;
+      sessionHistory = [];
+      localStorage.setItem(LOG_KEY, "0");
+      localStorage.setItem(HISTORY_KEY, "[]");
+      renderHistory();
+    });
+
+    el("infoBtn").addEventListener("click", () => el("infoModal").classList.add("open"));
+    el("closeInfoBtn").addEventListener("click", () => el("infoModal").classList.remove("open"));
+    el("infoModal").addEventListener("click", (e) => {
+      if (e.target === el("infoModal")) el("infoModal").classList.remove("open");
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && running && sessionElapsedSec > 0) commitSessionElapsed();
+    });
+
+    loadSettings();
+    updateVolumeUI();
+    renderHistory();
+  </script>
+</body>
+</html>
