@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>သဲအင်းဂူ အာနာပါန</title>
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#09131f" />
   <style>
     :root {
       --bg-top: #09131f;
@@ -1162,6 +1164,46 @@
     loadSettings();
     updateVolumeUI();
     renderHistory();
+    let wakeLock = null;
+
+async function requestWakeLock() {
+  try {
+    if ("wakeLock" in navigator && !wakeLock) {
+      wakeLock = await navigator.wakeLock.request("screen");
+    }
+  } catch (_) {}
+}
+
+async function releaseWakeLock() {
+  try {
+    if (wakeLock) {
+      await wakeLock.release();
+      wakeLock = null;
+    }
+  } catch (_) {}
+}
+
+const origStart = startSession;
+startSession = async function () {
+  await origStart();
+  if (running) await requestWakeLock();
+};
+
+const origStop = stopSession;
+stopSession = function () {
+  origStop();
+  releaseWakeLock();
+};
+
+document.addEventListener("visibilitychange", async () => {
+  if (!document.hidden && running) await requestWakeLock();
+});
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
   </script>
 </body>
 </html>
