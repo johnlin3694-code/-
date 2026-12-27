@@ -132,31 +132,18 @@
       overflow: visible;
     }
 
-    .leaf-core-glow {
-      opacity: 0.55;
-      transform-origin: 150px 118px;
-      transition: opacity 0.35s ease, transform 0.35s ease;
-    }
-
-    /* Breath Pulse States (No Text) */
+    /* Breath Pulse States */
     .hero-stage.is-inhale .outer-glow {
       animation: ringInhale var(--phase-dur, 0.6s) ease-in-out forwards;
     }
     .hero-stage.is-inhale .halo-ring {
       animation: borderInhale var(--phase-dur, 0.6s) ease-in-out forwards;
     }
-    .hero-stage.is-inhale .leaf-core-glow {
-      animation: coreInhale var(--phase-dur, 0.6s) ease-in-out forwards;
-    }
-
     .hero-stage.is-exhale .outer-glow {
       animation: ringExhale var(--phase-dur, 0.6s) ease-in-out forwards;
     }
     .hero-stage.is-exhale .halo-ring {
       animation: borderExhale var(--phase-dur, 0.6s) ease-in-out forwards;
-    }
-    .hero-stage.is-exhale .leaf-core-glow {
-      animation: coreExhale var(--phase-dur, 0.6s) ease-in-out forwards;
     }
 
     @keyframes ringInhale {
@@ -167,7 +154,6 @@
       0%   { opacity: 0.98; transform: scale(1.08); }
       100% { opacity: 0.24; transform: scale(0.91); }
     }
-
     @keyframes borderInhale {
       0%   { opacity: 0.48; box-shadow: 0 0 8px rgba(255,224,138,0.22), inset 0 0 10px rgba(255,224,138,0.12); }
       100% { opacity: 1;    box-shadow: 0 0 36px rgba(255,232,148,0.95), 0 0 60px rgba(255,214,102,0.55), inset 0 0 36px rgba(255,232,148,0.48); }
@@ -175,15 +161,6 @@
     @keyframes borderExhale {
       0%   { opacity: 1;    box-shadow: 0 0 36px rgba(255,232,148,0.95), 0 0 60px rgba(255,214,102,0.55), inset 0 0 36px rgba(255,232,148,0.48); }
       100% { opacity: 0.42; box-shadow: 0 0 6px rgba(255,224,138,0.16), inset 0 0 8px rgba(255,224,138,0.08); }
-    }
-
-    @keyframes coreInhale {
-      0%   { opacity: 0.22; transform: scale(0.86); }
-      100% { opacity: 1;    transform: scale(1.16); }
-    }
-    @keyframes coreExhale {
-      0%   { opacity: 1;    transform: scale(1.16); }
-      100% { opacity: 0.18; transform: scale(0.84); }
     }
 
     /* Main Timer */
@@ -221,17 +198,9 @@
       box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), 0 6px 14px rgba(0,0,0,0.3);
     }
 
-    .btn-main:active {
-      transform: scale(0.98);
-    }
-
-    .btn-start {
-      background: linear-gradient(180deg, var(--green-1) 0%, var(--green-2) 100%);
-    }
-
-    .btn-stop {
-      background: linear-gradient(180deg, var(--red-1) 0%, var(--red-2) 100%);
-    }
+    .btn-main:active { transform: scale(0.98); }
+    .btn-start { background: linear-gradient(180deg, var(--green-1) 0%, var(--green-2) 100%); }
+    .btn-stop  { background: linear-gradient(180deg, var(--red-1) 0%, var(--red-2) 100%); }
 
     /* Panel Cards */
     .panel {
@@ -242,20 +211,8 @@
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
     }
 
-    /* Volume Bar */
-    .volume-panel {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 10px 14px;
-    }
-
-    .vol-icon {
-      color: #c5d5e0;
-      flex-shrink: 0;
-      display: grid;
-      place-items: center;
-    }
+    .volume-panel { display: flex; align-items: center; gap: 12px; padding: 10px 14px; }
+    .vol-icon { color: #c5d5e0; flex-shrink: 0; display: grid; place-items: center; }
 
     input[type="range"] {
       -webkit-appearance: none;
@@ -278,26 +235,9 @@
       cursor: pointer;
     }
 
-    /* Minutes Input Panel */
-    .minutes-panel {
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .panel-title {
-      font-size: 1.05rem;
-      font-weight: 600;
-      color: #e9f0f4;
-    }
-
-    .minutes-row {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 10px;
-    }
+    .minutes-panel { text-align: center; display: flex; flex-direction: column; gap: 10px; }
+    .panel-title { font-size: 1.05rem; font-weight: 600; color: #e9f0f4; }
+    .minutes-row { display: flex; justify-content: center; align-items: center; gap: 10px; }
 
     .min-input {
       width: 122px;
@@ -325,37 +265,10 @@
       cursor: pointer;
     }
 
-    .set-btn:active {
-      background: rgba(63, 169, 209, 0.35);
-    }
-
-    /* Breath Speed Split Panel */
-    .speed-panel {
-      display: grid;
-      grid-template-columns: 1fr 1px 1fr;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 10px;
-    }
-
-    .divider-v {
-      width: 1px;
-      height: 54px;
-      background: rgba(158, 179, 194, 0.25);
-    }
-
-    .speed-col {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .speed-label {
-      font-size: 0.9rem;
-      color: #e1ebf1;
-      white-space: nowrap;
-    }
+    .speed-panel { display: grid; grid-template-columns: 1fr 1px 1fr; align-items: center; gap: 10px; padding: 12px 10px; }
+    .divider-v { width: 1px; height: 54px; background: rgba(158, 179, 194, 0.25); }
+    .speed-col { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .speed-label { font-size: 0.9rem; color: #e1ebf1; white-space: nowrap; }
 
     .speed-pill {
       display: flex;
@@ -370,270 +283,125 @@
     }
 
     .step-btn {
-      width: 28px;
-      height: 28px;
-      border: 0;
-      border-radius: 50%;
-      background: transparent;
-      color: #c8dae6;
-      font-size: 1.25rem;
-      line-height: 1;
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-    }
-
-    .step-btn:active {
-      background: rgba(255,255,255,0.12);
+      width: 28px; height: 28px; border: 0; border-radius: 50%;
+      background: transparent; color: #c8dae6; font-size: 1.25rem; cursor: pointer;
     }
 
     .speed-num {
-      width: 50px;
-      border: 0;
-      background: transparent;
-      color: #ffffff;
-      text-align: center;
-      font-size: 1.05rem;
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-      outline: none;
+      width: 50px; border: 0; background: transparent; color: #ffffff;
+      text-align: center; font-size: 1.05rem; font-weight: 600; font-variant-numeric: tabular-nums; outline: none;
     }
 
-    /* Sound Select Panel */
-    .sound-panel {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 9px;
-      padding: 12px 14px;
-    }
-
-    .sound-header {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 1.02rem;
-      font-weight: 600;
-      color: #eaf1f5;
-    }
-
-    .sound-select-wrap {
-      position: relative;
-      width: 100%;
-    }
+    .sound-panel { display: flex; flex-direction: column; align-items: center; gap: 9px; padding: 12px 14px; }
+    .sound-header { display: flex; align-items: center; gap: 8px; font-size: 1.02rem; font-weight: 600; color: #eaf1f5; }
+    .sound-select-wrap { position: relative; width: 100%; }
 
     .sound-select {
-      width: 100%;
-      appearance: none;
-      -webkit-appearance: none;
-      border-radius: 12px;
-      border: 1px solid rgba(158, 179, 194, 0.35);
-      background: rgba(9, 18, 28, 0.65);
-      color: #f3f6f8;
-      font-size: 0.96rem;
-      padding: 9px 36px 9px 14px;
-      outline: none;
-      text-align: center;
-      text-align-last: center;
+      width: 100%; appearance: none; -webkit-appearance: none;
+      border-radius: 12px; border: 1px solid rgba(158, 179, 194, 0.35);
+      background: rgba(9, 18, 28, 0.65); color: #f3f6f8; font-size: 0.96rem;
+      padding: 9px 36px 9px 14px; outline: none; text-align: center; text-align-last: center;
     }
 
-    .select-chevron {
-      position: absolute;
-      right: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      pointer-events: none;
-      color: #c2d4df;
-    }
+    .select-chevron { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); pointer-events: none; color: #c2d4df; }
 
-    /* Modals & Drawer */
+    /* Modals */
     .backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 8, 14, 0.78);
-      backdrop-filter: blur(4px);
-      display: none;
-      place-items: center;
-      padding: 18px;
-      z-index: 60;
+      position: fixed; inset: 0; background: rgba(2, 8, 14, 0.78); backdrop-filter: blur(4px);
+      display: none; place-items: center; padding: 18px; z-index: 60;
     }
-
-    .backdrop.open {
-      display: grid;
-    }
+    .backdrop.open { display: grid; }
 
     .modal-card {
-      width: 100%;
-      max-width: 370px;
-      max-height: 85vh;
-      overflow-y: auto;
-      background: #10202e;
-      border: 1px solid rgba(240, 215, 151, 0.28);
-      border-radius: 20px;
-      padding: 20px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+      width: 100%; max-width: 390px; max-height: 86vh; overflow-y: auto;
+      background: #10202e; border: 1px solid rgba(240, 215, 151, 0.28);
+      border-radius: 20px; padding: 20px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      display: flex; flex-direction: column; gap: 14px;
     }
 
-    .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .modal-head h2 {
-      margin: 0;
-      font-size: 1.2rem;
-      color: var(--gold);
-    }
-
+    .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .modal-head h2 { margin: 0; font-size: 1.2rem; color: var(--gold); }
     .close-btn {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      border: 1px solid rgba(255,255,255,0.16);
-      background: rgba(255,255,255,0.06);
-      color: #e2ecf2;
-      font-size: 1.1rem;
-      cursor: pointer;
+      width: 32px; height: 32px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.06);
+      color: #e2ecf2; font-size: 1.1rem; cursor: pointer;
     }
 
     .total-summary {
-      background: rgba(8, 17, 26, 0.85);
-      border: 1px solid rgba(240, 215, 151, 0.28);
-      border-radius: 14px;
-      padding: 14px;
-      text-align: center;
+      background: rgba(8, 17, 26, 0.85); border: 1px solid rgba(240, 215, 151, 0.28);
+      border-radius: 14px; padding: 14px; text-align: center;
     }
+    .total-summary .label { font-size: 0.9rem; color: var(--muted); }
+    .total-summary .value { font-size: 2rem; font-weight: 800; color: var(--gold); margin-top: 4px; font-variant-numeric: tabular-nums; }
 
-    .total-summary .label {
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
-    .total-summary .value {
-      font-size: 2rem;
-      font-weight: 800;
-      color: var(--gold);
-      margin-top: 4px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .edit-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .field label {
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
+    .edit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 0.85rem; color: var(--muted); }
     .field input {
-      width: 100%;
-      border-radius: 10px;
-      border: 1px solid rgba(158, 179, 194, 0.32);
-      background: #08121c;
-      color: #fff;
-      padding: 9px 10px;
-      font-size: 1rem;
-      text-align: center;
+      width: 100%; border-radius: 10px; border: 1px solid rgba(158, 179, 194, 0.32);
+      background: #08121c; color: #fff; padding: 9px 10px; font-size: 1rem; text-align: center;
     }
 
-    .modal-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
+    .modal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .btn-save { background: var(--green-1); color: #fff; border: 0; border-radius: 10px; padding: 10px; font-weight: 700; cursor: pointer; }
+    .btn-reset { background: var(--red-1); color: #fff; border: 0; border-radius: 10px; padding: 10px; font-weight: 700; cursor: pointer; }
 
-    .btn-save {
-      background: var(--green-1);
-      color: #fff;
-      border: 0;
-      border-radius: 10px;
-      padding: 10px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-reset {
-      background: var(--red-1);
-      color: #fff;
-      border: 0;
-      border-radius: 10px;
-      padding: 10px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .history-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      max-height: 210px;
-      overflow-y: auto;
-    }
-
+    .history-list { display: flex; flex-direction: column; gap: 8px; max-height: 210px; overflow-y: auto; }
     .history-item {
+      display: flex; justify-content: space-between; align-items: center;
+      background: rgba(8, 17, 26, 0.65); border: 1px solid rgba(158, 179, 194, 0.14);
+      border-radius: 10px; padding: 8px 12px; font-size: 0.88rem;
+    }
+    .history-empty { text-align: center; color: var(--muted); font-size: 0.9rem; padding: 10px 0; }
+
+    /* Info Tabs & Chant Cards (CSS ထည့်ရမယ့်နေရာ) */
+    .info-tabs {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: rgba(8, 17, 26, 0.65);
-      border: 1px solid rgba(158, 179, 194, 0.14);
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 0.88rem;
-    }
-
-    .history-empty {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.9rem;
-      padding: 10px 0;
-    }
-
-    .info-text {
-      font-size: 0.97rem;
-      line-height: 1.72;
-      color: #e8f0f5;
-    }
-
-    .info-text p {
-      margin: 0 0 10px;
-    }
-
-    .info-list {
-      margin: 6px 0 14px;
-      padding-left: 18px;
-      display: flex;
-      flex-direction: column;
       gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
     }
+    .info-tab {
+      flex: 1 1 auto;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(240, 215, 151, 0.28);
+      background: rgba(15, 29, 44, 0.75);
+      color: #dbe7f3;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .info-tab.is-active {
+      background: linear-gradient(135deg, rgba(240, 215, 151, 0.24), rgba(35, 150, 86, 0.22));
+      border-color: #f0d797;
+      color: #fff3cf;
+      font-weight: 700;
+    }
+    .info-panel { display: none; }
+    .info-panel.is-active { display: grid; gap: 10px; }
 
-    .info-credit {
-      margin-top: 8px;
-      padding-top: 10px;
-      border-top: 1px solid rgba(255,255,255,0.12);
-      text-align: center;
-      color: var(--gold);
-      font-weight: 600;
-      font-size: 0.95rem;
+    .chant-card {
+      padding: 13px 14px;
+      border-radius: 15px;
+      background: linear-gradient(180deg, rgba(22, 39, 58, 0.92), rgba(10, 21, 34, 0.96));
+      border: 1px solid rgba(240, 215, 151, 0.2);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+    }
+    .chant-title { color: var(--gold); font-size: 0.95rem; font-weight: 700; margin-bottom: 6px; }
+    .chant-text { margin: 0 0 8px; line-height: 1.82; color: #eef5fc; font-size: 0.92rem; }
+    .chant-text:last-child { margin-bottom: 0; }
+    .chant-text.pali { color: var(--gold-soft); font-style: italic; }
+    .posture-list { margin: 0; padding-left: 18px; line-height: 1.78; color: #d7e4f0; font-size: 0.9rem; }
+    .chant-credit {
+      margin: 10px 0 0; padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      text-align: center; color: var(--gold); font-weight: 600; font-size: 0.92rem;
     }
   </style>
 </head>
 <body>
   <div class="app">
-    <!-- Top Header -->
     <header class="header">
       <button class="icon-btn" id="menuBtn" type="button" aria-label="မှတ်တမ်းကြည့်ရန်">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
@@ -654,50 +422,24 @@
       </button>
     </header>
 
-    <!-- Buddha & Bodhi Leaf Glow Stage (No text inside during breathing) -->
     <section class="hero-stage" id="heroStage" aria-label="တရားထိုင် အလင်းပြကွက်">
       <div class="outer-glow"></div>
       <div class="halo-ring"></div>
-
-<img class="hero-svg" src="./25A2A1F5-6479-47B1-805F-AB2732FB7F83.png" alt="သဲအင်းဂူ ဗုဒ္ဓနှင့် ဗောဓိညောင်ရွက်" style="width:258px; height:258px; border-radius:50%; object-fit:cover; mix-blend-mode:lighten;" />
+      <img class="hero-svg" src="./25A2A1F5-6479-47B1-805F-AB2732FB7F83.png" alt="သဲအင်းဂူ ဗုဒ္ဓနှင့် ဗောဓိညောင်ရွက်" style="width:258px; height:258px; border-radius:50%; object-fit:cover; mix-blend-mode:lighten;" />
     </section>
 
-    <!-- Countdown Timer -->
     <div class="main-timer" id="timeLeft">60:00</div>
 
-    <!-- Start / Stop Buttons -->
     <div class="primary-controls">
-      <button class="btn-main btn-start" id="startBtn" type="button">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <circle cx="12" cy="5.5" r="2.2"></circle>
-          <path d="M12 8.5c-2.6 0-4.2 1.8-4.5 4.2L5 15.8c-.6.8 0 2 1 2h4.2l1.8-1 1.8 1H18c1 0 1.6-1.2 1-2l-2.5-3.1c-.3-2.4-1.9-4.2-4.5-4.2z"></path>
-        </svg>
-        <span>စတင်မည်</span>
-      </button>
-
-      <button class="btn-main btn-stop" id="stopBtn" type="button">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <circle cx="12" cy="12" r="9.5"></circle>
-          <rect x="8.8" y="8.2" width="2.3" height="7.6" rx="0.8" fill="#a8231f"></rect>
-          <rect x="12.9" y="8.2" width="2.3" height="7.6" rx="0.8" fill="#a8231f"></rect>
-        </svg>
-        <span>ရပ်မည်</span>
-      </button>
+      <button class="btn-main btn-start" id="startBtn" type="button"><span>စတင်မည်</span></button>
+      <button class="btn-main btn-stop" id="stopBtn" type="button"><span>ရပ်မည်</span></button>
     </div>
 
-    <!-- Volume Slider -->
     <div class="panel volume-panel">
-      <span class="vol-icon" aria-hidden="true">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"></polygon>
-          <path d="M15.5 8.5a5 5 0 0 1 0 7"></path>
-          <path d="M18.8 5.8a9 9 0 0 1 0 12.4"></path>
-        </svg>
-      </span>
+      <span class="vol-icon" aria-hidden="true">🔊</span>
       <input type="range" id="volume" min="0" max="1" step="0.01" value="0.85" aria-label="အသံအတိုးအကျယ်" />
     </div>
 
-    <!-- Minutes Input -->
     <div class="panel minutes-panel">
       <div class="panel-title">မိနစ် ရိုက်ထည့်ရန်</div>
       <div class="minutes-row">
@@ -706,19 +448,16 @@
       </div>
     </div>
 
-    <!-- Inhale / Exhale Controls -->
     <div class="panel speed-panel">
       <div class="speed-col">
         <div class="speed-label">ရှူသွင်း (0.1-10.0s)</div>
         <div class="speed-pill">
-          <button class="step-btn" id="inMinusBtn" type="button" aria-label="ရှူသွင်း လျှော့ရန်">−</button>
+          <button class="step-btn" id="inMinusBtn" type="button">−</button>
           <input type="number" class="speed-num" id="inhaleSec" min="0.1" max="10.0" step="0.1" value="0.6" />
-          <button class="step-btn" id="inPlusBtn" type="button" aria-label="ရှူသွင်း တိုးရန်">+</button>
+          <button class="step-btn" id="inPlusBtn" type="button">+</button>
         </div>
       </div>
-
       <div class="divider-v"></div>
-
       <div class="speed-col">
         <div class="speed-label">ရှူထုတ် (0.1-10.0s)</div>
         <div class="speed-pill" style="justify-content:center;">
@@ -727,19 +466,8 @@
       </div>
     </div>
 
-    <!-- Breathing Sound Type -->
     <div class="panel sound-panel">
-      <div class="sound-header">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9eb3c2" stroke-width="2" stroke-linecap="round">
-          <line x1="4" y1="10" x2="4" y2="14"></line>
-          <line x1="8" y1="6" x2="8" y2="18"></line>
-          <line x1="12" y1="3" x2="12" y2="21"></line>
-          <line x1="16" y1="7" x2="16" y2="17"></line>
-          <line x1="20" y1="10" x2="20" y2="14"></line>
-        </svg>
-        <span>အသက်ရှူသံအမျိုးအစား</span>
-      </div>
-
+      <div class="sound-header"><span>အသက်ရှူသံအမျိုးအစား</span></div>
       <div class="sound-select-wrap">
         <select class="sound-select" id="soundStyle" aria-label="အသက်ရှူသံအမျိုးအစား">
           <option value="nasal">၁။ ညင်သာသော နှာခေါင်းလေသံ</option>
@@ -748,68 +476,118 @@
           <option value="whisper">၄။ လေရှိုက်သံ ပေါ့ပါးသော</option>
           <option value="pulse">၅။ လေဖိအားသံ နှာသီးဝ</option>
         </select>
-        <span class="select-chevron">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="6 9 12 15 18 9"></polyline>
-          </svg>
-        </span>
+        <span class="select-chevron">▾</span>
       </div>
     </div>
   </div>
 
-  <!-- Left Menu Modal: Meditation History & Total Hours/Minutes -->
+  <!-- History Modal -->
   <div class="backdrop" id="historyModal" role="dialog" aria-modal="true" aria-labelledby="historyTitle">
     <div class="modal-card">
       <div class="modal-head">
         <h2 id="historyTitle">တရားထိုင်ချိန် မှတ်တမ်း</h2>
-        <button class="close-btn" id="closeHistoryBtn" type="button" aria-label="ပိတ်မည်">×</button>
+        <button class="close-btn" id="closeHistoryBtn" type="button">×</button>
       </div>
-
       <div class="total-summary">
         <div class="label">စုစုပေါင်း တရားထိုင်ခဲ့သည့် အချိန်</div>
         <div class="value" id="totalLoggedDisplay">0 နာရီ 0 မိနစ်</div>
       </div>
-
       <div class="edit-grid">
-        <div class="field">
-          <label for="editHours">နာရီ ပြင်ရန်</label>
-          <input type="number" id="editHours" min="0" max="9999" step="1" value="0" />
-        </div>
-        <div class="field">
-          <label for="editMinutes">မိနစ် ပြင်ရန် (0-59)</label>
-          <input type="number" id="editMinutes" min="0" max="59" step="1" value="0" />
-        </div>
+        <div class="field"><label for="editHours">နာရီ ပြင်ရန်</label><input type="number" id="editHours" min="0" max="9999" value="0" /></div>
+        <div class="field"><label for="editMinutes">မိနစ် ပြင်ရန် (0-59)</label><input type="number" id="editMinutes" min="0" max="59" value="0" /></div>
       </div>
-
       <div class="modal-actions">
         <button class="btn-save" id="saveTotalBtn" type="button">သိမ်းမည်</button>
         <button class="btn-reset" id="resetTotalBtn" type="button">Reset</button>
       </div>
-
-      <div style="font-size:0.9rem; color:var(--muted); margin-top:2px;">နောက်ဆုံး မှတ်တမ်းများ</div>
+      <div style="font-size:0.9rem; color:var(--muted);">နောက်ဆုံး မှတ်တမ်းများ</div>
       <div class="history-list" id="historyList"></div>
     </div>
   </div>
 
-  <!-- Right Info Modal: App Purpose -->
+  <!-- Info Modal with 3 Tabs -->
   <div class="backdrop" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
     <div class="modal-card">
       <div class="modal-head">
         <h2 id="infoTitle">သဲအင်းဂူ အာနာပါန</h2>
-        <button class="close-btn" id="closeInfoBtn" type="button" aria-label="ပိတ်မည်">×</button>
+        <button class="close-btn" id="closeInfoBtn" type="button">×</button>
       </div>
 
-      <div class="info-text">
-        <p>ဒီ web app ဟာ အသက်ရှူသွင်း/ရှူထုတ် အရှိန်၊ အသံပုံစံနဲ့ အချိန်မှတ်တမ်းတွေကို ကိုယ်တိုင်ချိန်ညှိပြီး နေ့စဉ်တရားထိုင်နိုင်အောင် ဖန်တီးထားတဲ့ ရိုးရှင်းတဲ့ အထောက်အကူပြု ကိရိယာတစ်ခု ဖြစ်ပါတယ်။</p>
-        <p>အာနာပါန တရားကို မှန်မှန်ပွားများခြင်းဖြင့်—</p>
-        <ul class="info-list">
-          <li>စိတ်တည်ငြိမ်ပြီး အာရုံစူးစိုက်မှု ပိုကောင်းလာခြင်း</li>
-          <li>စိတ်ဖိစီးမှုနဲ့ စိုးရိမ်ပူပန်မှုများ လျော့ပါးသက်သာခြင်း</li>
-          <li>လက်ရှိအသက်ရှူမှုအပေါ် သတိပိုကပ်ပြီး နေ့စဉ်ဘဝမှာ စိတ်အေးချမ်းမှု ရရှိခြင်း စတဲ့ အကျိုးကျေးဇူးတွေကို ရရှိနိုင်ပါတယ်။</li>
-        </ul>
+      <div class="info-tabs" role="tablist">
+        <button class="info-tab is-active" type="button" role="tab" aria-selected="true" data-tab="pre">🙏 တရားမထိုင်မီဆိုရန်</button>
+        <button class="info-tab" type="button" role="tab" aria-selected="false" data-tab="post">🙏 တရားဖြုတ်လျှင်ဆိုရန်</button>
+        <button class="info-tab" type="button" role="tab" aria-selected="false" data-tab="about">🧘‍♂️ အာနာပါနအကြောင်း</button>
       </div>
 
-      <div class="info-credit">Created by Aung Lin Oo</div>
+      <section class="info-panel is-active" data-panel="pre">
+        <div class="chant-card">
+          <div class="chant-title">ခန္ဓာလှူဒါန်းခြင်း 🙏</div>
+          <p class="chant-text">တပည့်တော်၏ ခန္ဓာငါးပါး၊ ရုပ်နာမ်နှစ်ပါးကို မြတ်စွာဘုရားအား လှူဒါန်းပါ၏ အရှင်ဘုရား။</p>
+        </div>
+        <div class="chant-card">
+          <div class="chant-title">ဝန်ချကန်တော့ခြင်း 🙏</div>
+          <p class="chant-text">တပည့်တော်သည် မိုက်မဲတွေဝေခဲ့သည့်အလျောက် ရတနာသုံးပါးနှင့်တကွ မိဘ၊ ဆရာ၊ ပုဂ္ဂိုလ်သူမြတ်တို့အား ကံသုံးပါးတို့တွင် တစ်ပါးပါးဖြင့် ပြစ်မှားမိခဲ့သည်ရှိသော် ထိုအပြစ်တို့မှ ပျောက်ပါစေခြင်းအကျိုးငှာ တောင်းပန်ဝန်ချ ကန်တော့ပါ၏ အရှင်ဘုရား။</p>
+        </div>
+        <div class="chant-card">
+          <div class="chant-title">မေတ္တာပို့ခြင်း 🙏</div>
+          <p class="chant-text">ကိုယ်စောင့်နတ်၊ အိမ်စောင့်နတ်၊ ကျောင်းစောင့်နတ်၊ ဓမ္မာရုံစောင့်နတ်၊ ရွာစောင့်နတ်၊ မြို့စောင့်နတ်၊ သာသနာတော်စောင့်နတ်၊ ကမ္ဘာစောင့်နတ်များနှင့်တကွ ရှိရှိသမျှ သတ္တဝါဟူသမျှတို့သည် အသက်ထက်ဆုံး ဘေးမသိ ရန်မခ ကျန်းမာချမ်းသာကြပါစေ။</p>
+        </div>
+        <div class="chant-card">
+          <div class="chant-title">ဆုတောင်းခြင်း 🙏</div>
+          <p class="chant-text">ရှေးရှေးဘဝ၊ ယခုဘဝ ပြုပြုသမျှ တပည့်တော်၏ ဒါန၊ သီလ စသော ကုသိုလ်တို့သည် တပည့်တော် အလိုရှိအပ်သော မဂ်ဖိုလ်နိဗ္ဗာန်ကို လျင်မြန်စွာ ကျေးဇူးပြုပါစေသတည်း။</p>
+        </div>
+        <div class="chant-card">
+          <div class="chant-title">သတိပညာ ဆင်ခြင်ခြင်း</div>
+          <p class="chant-text">ငါသည် မုချသေရမည်။ အချိန်ပိုင်းသာ လိုတော့သည်။ အသေမဦးခင် ဉာဏ်ဦးအောင် အားထုတ်ပါတော့မည်။</p>
+        </div>
+        <div class="chant-card">
+          <div class="chant-title">ကမ္မဋ္ဌာန်းတောင်းခန်း 🙏</div>
+          <p class="chant-text pali">ကမ္မဋ္ဌာနံ မေ ဘန္တေ၊ မေတံ သံသာရဝဋ္ဋဒုက္ခတော မောစနတ္ထာယ ဒေထ။</p>
+          <p class="chant-text">ဘန္တေ အရှင်မြတ်တို့ဘုရား၊ တပည့်တော်အား သံသရာဝဋ်ဆင်းရဲမှ လွတ်မြောက်ပါစေခြင်းအကျိုးငှာ မဂ်ဉာဏ်၊ ဖိုလ်ဉာဏ်၊ နိဗ္ဗာန်ရောက်ကြောင်း အကောင်းဆုံးဖြစ်သော ကမ္မဋ္ဌာန်းတရားကို ဂရုဏာထား ပေးသနားတော်မူပါဘုရား။ (သာဓု သာဓု သာဓု 🙏)</p>
+        </div>
+        <div class="chant-card">
+          <div class="chant-title">ထိုင်ဟန်ပြင်ဆင်ခြင်း</div>
+          <ul class="posture-list">
+            <li>တင်ပလ္လင်ခွေထိုင်ပါ၊ ခါးကို ဖြောင့်ဖြောင့်ထားပါ (ဘယ်ခြေ အတွင်း၊ ညာခြေ အပြင်)။</li>
+            <li>ဦးခေါင်းမတ်ကာ ငြိမ်သက်စွာထားပါ၊ လက်နှစ်ဖက်ကို ထပ်ထားပါ (ဘယ်လက်အောက်၊ ညာလက်အပေါ်၊ လက်မချင်းထိ)။</li>
+            <li>မျက်စိမှိတ်၊ ပါးစပ်ပိတ်၊ နှုတ်ဆိတ်ငြိမ်စေပါ။</li>
+            <li>နှာသီးဝ၌ စူးစိုက်ကာ စိတ်ကို တည်ငြိမ်စွာ ရှိစေပါ။</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="info-panel" data-panel="post">
+        <div class="chant-card">
+          <div class="chant-title">ပူဇော်ကန်တော့ခန်း 🙏</div>
+          <p class="chant-text pali">
+            ဣမာယ ဓမ္မာနုဓမ္မပဋိပတ္တိယာ ဗုဒ္ဓံ ပူဇေမိ။<br />
+            ဣမာယ ဓမ္မာနုဓမ္မပဋိပတ္တိယာ ဓမ္မံ ပူဇေမိ။<br />
+            ဣမာယ ဓမ္မာနုဓမ္မပဋိပတ္တိယာ သံဃံ ပူဇေမိ။
+          </p>
+          <p class="chant-text">
+            လောကုတ္တရာတရား ကိုးပါးအား လျော်သော အကျင့်မြတ် သတိပဋ္ဌာန်အကျင့်ဖြင့် ဗုဒ္ဓံမြတ်စွာဘုရားကို ပူဇော်ပါ၏ အရှင်ဘုရား။<br />
+            ဓမ္မံတရားတော်မြတ်ကို ပူဇော်ပါ၏ အရှင်ဘုရား။<br />
+            သံဃံသံဃာတော်အပေါင်းကို ပူဇော်ပါ၏ အရှင်ဘုရား။ 🙏
+          </p>
+        </div>
+        <div class="chant-card">
+          <div class="chant-title">အမျှပေးဝေခြင်း 🙏</div>
+          <p class="chant-text">ယနေ့အဖို့၌ ဘုရားတပည့်တော် ပြုလုပ်အားထုတ်ထားသော ဒါနကုသိုလ်၊ သီလကုသိုလ်၊ ဘာဝနာကုသိုလ် အစရှိသော အထူးထူးသော ကုသိုလ်တို့၏ အဖို့ဘာဂကို ရှေးရှေးဘဝ၊ ယခုဘဝ တော်စပ်ကြကုန်သော အမိ၊ အဖ၊ အဖိုး၊ အဘွား၊ ဆရာသမား အစထား၍ အားလုံးသော ပုဂ္ဂိုလ်အပေါင်းတို့အား အမျှပေးဝေပါ၏၊ အမျှပေးဝေပါ၏၊ အမျှပေးဝေပါ၏။</p>
+          <p class="chant-text">အမျှရကြ၍ ကိုယ်စိတ်နှစ်ဖြာ ကျန်းမာချမ်းသာကြပါစေကုန်သော်။<br /><em>(ကုသိုလ်အမျှ၊ အမျှ၊ အမျှ ယူတော်မူကြပါကုန်သော် — သာဓု သာဓု သာဓု 🙏 × ၃)</em></p>
+        </div>
+      </section>
+
+      <section class="info-panel" data-panel="about">
+        <div class="chant-card">
+          <div class="chant-title">သဲအင်းဂူ အာနာပါန ကျင့်စဉ်</div>
+          <p class="chant-text">ထွက်လေ၊ ဝင်လေကို နှာသီးဝ၌ သတိကပ်၍ ရှုမှတ်ခြင်းသည် စိတ်ကို တည်ငြိမ်စေပြီး ကမ္မဋ္ဌာန်းတရား အားထုတ်ရာတွင် အခြေခံအကျဆုံးနှင့် အထိရောက်ဆုံး လေ့ကျင့်မှုတစ်ခု ဖြစ်ပါသည်။</p>
+          <ul class="posture-list">
+            <li>စိတ်ပျံ့လွင့်မှု လျော့နည်းစေပြီး သမာဓိအားကောင်းစေသည်။</li>
+            <li>နေ့စဉ် ပုံမှန်အချိန်ပိုင်းဖြင့် အော့ဖ်လိုင်း (Offline) အသုံးပြုနိုင်ရန် တည်ဆောက်ထားသည်။</li>
+          </ul>
+          <div class="chant-credit">Created by Aung Lin Oo 🙏</div>
+        </div>
+      </section>
     </div>
   </div>
 
@@ -833,15 +611,14 @@
     let sessionHistory = [];
     let running = false;
     let ctx = null, masterGain = null, noiseBuffer = null, tickId = null, cycleTimer = null;
+    let wakeLock = null, syncTargetEndMs = 0, syncLastTickMs = 0;
 
     const el = (id) => document.getElementById(id);
 
     try {
       sessionHistory = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
       if (!Array.isArray(sessionHistory)) sessionHistory = [];
-    } catch (_) {
-      sessionHistory = [];
-    }
+    } catch (_) { sessionHistory = []; }
 
     function fmtMMSS(s) {
       const safe = Math.max(0, Math.floor(s));
@@ -850,9 +627,7 @@
 
     function fmtTotalHM(sec) {
       const totalMins = Math.floor(Math.max(0, sec) / 60);
-      const hrs = Math.floor(totalMins / 60);
-      const mins = totalMins % 60;
-      return `${hrs} နာရီ ${mins} မိနစ်`;
+      return `${Math.floor(totalMins / 60)} နာရီ ${totalMins % 60} မိနစ်`;
     }
 
     function clampBreath(v) {
@@ -865,10 +640,8 @@
       const text = String(raw || "").trim();
       if (!text) return 60;
       if (text.includes(":")) {
-        const parts = text.split(":");
-        const m = Math.max(0, parseInt(parts[0], 10) || 0);
-        const s = Math.max(0, Math.min(59, parseInt(parts[1], 10) || 0));
-        return Math.max(1, Math.min(999, m + Math.round(s / 60)));
+        const [m, s] = text.split(":");
+        return Math.max(1, Math.min(999, (parseInt(m, 10) || 0) + Math.round((parseInt(s, 10) || 0) / 60)));
       }
       return Math.max(1, Math.min(999, Math.round(Number(text) || 60)));
     }
@@ -876,27 +649,23 @@
     function updateVolumeUI() {
       const vol = Number(el("volume").value);
       el("volume").style.setProperty("--vol-pct", `${Math.round(vol * 100)}%`);
-      if (masterGain && ctx) {
-        masterGain.gain.setTargetAtTime(Math.max(0.01, vol), ctx.currentTime, 0.03);
-      }
+      if (masterGain && ctx) masterGain.gain.setTargetAtTime(Math.max(0.01, vol), ctx.currentTime, 0.03);
     }
 
     function saveSettings() {
-      const payload = {
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify({
         minutes: Math.max(1, Math.round(totalSec / 60)),
         soundStyle: el("soundStyle").value,
         inhaleSec: clampBreath(el("inhaleSec").value),
         exhaleSec: clampBreath(el("exhaleSec").value),
         volume: Number(el("volume").value)
-      };
-      localStorage.setItem(SETTINGS_KEY, JSON.stringify(payload));
+      }));
     }
 
     function loadSettings() {
       try {
-        const raw = localStorage.getItem(SETTINGS_KEY);
-        if (!raw) return;
-        const s = JSON.parse(raw);
+        const s = JSON.parse(localStorage.getItem(SETTINGS_KEY) || "null");
+        if (!s) return;
         if (s.soundStyle && PROFILES[s.soundStyle]) el("soundStyle").value = s.soundStyle;
         el("inhaleSec").value = clampBreath(s.inhaleSec ?? 0.6).toFixed(1);
         el("exhaleSec").value = clampBreath(s.exhaleSec ?? 0.6).toFixed(1);
@@ -920,7 +689,6 @@
         totalLoggedSec += elapsed;
         sessionElapsedSec = 0;
         localStorage.setItem(LOG_KEY, String(totalLoggedSec));
-
         const now = new Date();
         const dateStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")} ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
         sessionHistory.unshift({ date: dateStr, sec: elapsed });
@@ -936,7 +704,6 @@
       const totalMins = Math.floor(totalNow / 60);
       el("editHours").value = Math.floor(totalMins / 60);
       el("editMinutes").value = totalMins % 60;
-
       const list = el("historyList");
       if (!sessionHistory.length) {
         list.innerHTML = `<div class="history-empty">မှတ်တမ်း မရှိသေးပါ</div>`;
@@ -989,7 +756,6 @@
       const p = PROFILES[style];
       const dur = clampBreath(phase === "in" ? el("inhaleSec").value : el("exhaleSec").value);
       const now = ctx.currentTime;
-
       setVisualPhase(phase, dur);
 
       const src = ctx.createBufferSource();
@@ -1006,43 +772,16 @@
 
       const env = ctx.createGain();
       const vol = Math.max(0.15, Number(el("volume").value));
-      const attack = Math.min(dur * 0.25, 0.14);
-      const release = Math.min(dur * 0.35, 0.18);
+      formant.frequency.setValueAtTime(phase === "in" ? p.inFreq : p.outFreq, now);
+      const peak = Math.max(0.12, (phase === "in" ? p.inGain : p.outGain) * vol);
+      env.gain.setValueAtTime(0.002, now);
+      env.gain.linearRampToValueAtTime(peak, now + Math.min(dur * 0.25, 0.14));
+      env.gain.linearRampToValueAtTime(0.001, now + dur);
 
-      if (style === "hiss") {
-        if (phase === "in") {
-          formant.frequency.setValueAtTime(p.inFreq * 0.72, now);
-          formant.frequency.exponentialRampToValueAtTime(p.inFreq * 1.28, now + dur * 0.8);
-          env.gain.setValueAtTime(0.002, now);
-          env.gain.linearRampToValueAtTime(p.inGain * vol * 1.4, now + Math.min(dur * 0.35, 0.35));
-          env.gain.linearRampToValueAtTime(0.001, now + dur);
-        } else {
-          formant.frequency.setValueAtTime(p.outFreq * 1.15, now);
-          formant.frequency.exponentialRampToValueAtTime(p.outFreq * 0.58, now + dur);
-          env.gain.setValueAtTime(0.002, now);
-          env.gain.linearRampToValueAtTime(p.outGain * vol * 1.4, now + Math.min(dur * 0.2, 0.25));
-          env.gain.linearRampToValueAtTime(0.001, now + dur);
-        }
-      } else {
-        formant.frequency.setValueAtTime(phase === "in" ? p.inFreq : p.outFreq, now);
-        const peak = Math.max(0.12, (phase === "in" ? p.inGain : p.outGain) * vol);
-        env.gain.setValueAtTime(0.002, now);
-        env.gain.linearRampToValueAtTime(peak, now + attack);
-        env.gain.setValueAtTime(peak, now + Math.max(attack, dur - release));
-        env.gain.linearRampToValueAtTime(0.001, now + dur);
-      }
+      src.connect(highpass); highpass.connect(formant); formant.connect(env); env.connect(masterGain);
+      src.start(now); src.stop(now + dur + 0.03);
 
-      src.connect(highpass);
-      highpass.connect(formant);
-      formant.connect(env);
-      env.connect(masterGain);
-
-      src.start(now);
-      src.stop(now + dur + 0.03);
-
-      cycleTimer = setTimeout(() => {
-        if (running) playBreath(phase === "in" ? "out" : "in");
-      }, dur * 1000);
+      cycleTimer = setTimeout(() => { if (running) playBreath(phase === "in" ? "out" : "in"); }, dur * 1000);
     }
 
     function playBell() {
@@ -1055,10 +794,16 @@
       gain.gain.setValueAtTime(0.001, now);
       gain.gain.linearRampToValueAtTime(0.28, now + 0.05);
       gain.gain.linearRampToValueAtTime(0.0001, now + 2.2);
-      osc.connect(gain);
-      gain.connect(masterGain);
-      osc.start(now);
-      osc.stop(now + 2.3);
+      osc.connect(gain); gain.connect(masterGain);
+      osc.start(now); osc.stop(now + 2.3);
+    }
+
+    async function requestWakeLock() {
+      try { if ("wakeLock" in navigator && !wakeLock) wakeLock = await navigator.wakeLock.request("screen"); } catch (_) {}
+    }
+
+    async function releaseWakeLock() {
+      try { if (wakeLock) { await wakeLock.release(); wakeLock = null; } } catch (_) {}
     }
 
     async function startSession() {
@@ -1066,10 +811,15 @@
       await ensureAudio();
       running = true;
       sessionElapsedSec = 0;
+      const now = Date.now();
+      syncLastTickMs = now;
+      syncTargetEndMs = now + remainingSec * 1000;
+      await requestWakeLock();
       playBreath("in");
 
       tickId = setInterval(() => {
         sessionElapsedSec += 1;
+        syncLastTickMs = Date.now();
         if (remainingSec <= 1) {
           remainingSec = 0;
           el("timeLeft").textContent = "00:00";
@@ -1087,51 +837,42 @@
       running = false;
       clearInterval(tickId);
       clearTimeout(cycleTimer);
+      syncTargetEndMs = 0;
+      syncLastTickMs = 0;
       commitSessionElapsed();
+      releaseWakeLock();
       el("heroStage").classList.remove("is-inhale", "is-exhale");
     }
 
-    /* Events */
+    function syncTimerWithClock() {
+      if (!running || !syncTargetEndMs) return;
+      const now = Date.now();
+      const missedSec = Math.max(0, Math.floor((now - syncLastTickMs) / 1000));
+      syncLastTickMs = now;
+      sessionElapsedSec += missedSec;
+      const leftSec = Math.max(0, Math.ceil((syncTargetEndMs - now) / 1000));
+      remainingSec = leftSec;
+      el("timeLeft").textContent = fmtMMSS(remainingSec);
+      if (leftSec <= 0) {
+        commitSessionElapsed();
+        playBell();
+        stopSession();
+      }
+    }
+
     el("startBtn").addEventListener("click", startSession);
     el("stopBtn").addEventListener("click", stopSession);
-
-    el("applyMinBtn").addEventListener("click", () => {
-      setMinutes(parseMinutesInput(el("customMinutes").value), true);
-    });
-    el("customMinutes").addEventListener("keydown", (e) => {
-      if (e.key === "Enter") setMinutes(parseMinutesInput(el("customMinutes").value), true);
-    });
-
-    el("inMinusBtn").addEventListener("click", () => {
-      el("inhaleSec").value = clampBreath(Number(el("inhaleSec").value) - 0.1).toFixed(1);
-      saveSettings();
-    });
-    el("inPlusBtn").addEventListener("click", () => {
-      el("inhaleSec").value = clampBreath(Number(el("inhaleSec").value) + 0.1).toFixed(1);
-      saveSettings();
-    });
-    ["inhaleSec", "exhaleSec"].forEach((id) => {
-      el(id).addEventListener("change", () => {
-        el(id).value = clampBreath(el(id).value).toFixed(1);
-        saveSettings();
-      });
-    });
-
+    el("applyMinBtn").addEventListener("click", () => setMinutes(parseMinutesInput(el("customMinutes").value), true));
+    el("customMinutes").addEventListener("keydown", (e) => { if (e.key === "Enter") setMinutes(parseMinutesInput(el("customMinutes").value), true); });
+    el("inMinusBtn").addEventListener("click", () => { el("inhaleSec").value = clampBreath(Number(el("inhaleSec").value) - 0.1).toFixed(1); saveSettings(); });
+    el("inPlusBtn").addEventListener("click", () => { el("inhaleSec").value = clampBreath(Number(el("inhaleSec").value) + 0.1).toFixed(1); saveSettings(); });
+    ["inhaleSec", "exhaleSec"].forEach((id) => el(id).addEventListener("change", () => { el(id).value = clampBreath(el(id).value).toFixed(1); saveSettings(); }));
     el("soundStyle").addEventListener("change", saveSettings);
-    el("volume").addEventListener("input", () => {
-      updateVolumeUI();
-      saveSettings();
-    });
+    el("volume").addEventListener("input", () => { updateVolumeUI(); saveSettings(); });
 
-    /* Modals */
-    el("menuBtn").addEventListener("click", () => {
-      renderHistory();
-      el("historyModal").classList.add("open");
-    });
+    el("menuBtn").addEventListener("click", () => { renderHistory(); el("historyModal").classList.add("open"); });
     el("closeHistoryBtn").addEventListener("click", () => el("historyModal").classList.remove("open"));
-    el("historyModal").addEventListener("click", (e) => {
-      if (e.target === el("historyModal")) el("historyModal").classList.remove("open");
-    });
+    el("historyModal").addEventListener("click", (e) => { if (e.target === el("historyModal")) el("historyModal").classList.remove("open"); });
 
     el("saveTotalBtn").addEventListener("click", () => {
       const h = Math.max(0, Math.min(9999, Math.floor(Number(el("editHours").value) || 0)));
@@ -1143,67 +884,45 @@
     });
 
     el("resetTotalBtn").addEventListener("click", () => {
-      totalLoggedSec = 0;
-      sessionElapsedSec = 0;
-      sessionHistory = [];
-      localStorage.setItem(LOG_KEY, "0");
-      localStorage.setItem(HISTORY_KEY, "[]");
+      totalLoggedSec = 0; sessionElapsedSec = 0; sessionHistory = [];
+      localStorage.setItem(LOG_KEY, "0"); localStorage.setItem(HISTORY_KEY, "[]");
       renderHistory();
     });
 
     el("infoBtn").addEventListener("click", () => el("infoModal").classList.add("open"));
     el("closeInfoBtn").addEventListener("click", () => el("infoModal").classList.remove("open"));
-    el("infoModal").addEventListener("click", (e) => {
-      if (e.target === el("infoModal")) el("infoModal").classList.remove("open");
+    el("infoModal").addEventListener("click", (e) => { if (e.target === el("infoModal")) el("infoModal").classList.remove("open"); });
+
+    document.querySelectorAll(".info-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const target = tab.dataset.tab;
+        document.querySelectorAll(".info-tab").forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle("is-active", active);
+          t.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        document.querySelectorAll(".info-panel").forEach((panel) => panel.classList.toggle("is-active", panel.dataset.panel === target));
+      });
     });
 
-    document.addEventListener("visibilitychange", () => {
-      if (document.hidden && running && sessionElapsedSec > 0) commitSessionElapsed();
+    document.addEventListener("visibilitychange", async () => {
+      if (document.hidden) {
+        if (running) syncLastTickMs = Date.now();
+      } else {
+        if (running) {
+          syncTimerWithClock();
+          await requestWakeLock();
+        }
+      }
     });
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+    }
 
     loadSettings();
     updateVolumeUI();
     renderHistory();
-    let wakeLock = null;
-
-async function requestWakeLock() {
-  try {
-    if ("wakeLock" in navigator && !wakeLock) {
-      wakeLock = await navigator.wakeLock.request("screen");
-    }
-  } catch (_) {}
-}
-
-async function releaseWakeLock() {
-  try {
-    if (wakeLock) {
-      await wakeLock.release();
-      wakeLock = null;
-    }
-  } catch (_) {}
-}
-
-const origStart = startSession;
-startSession = async function () {
-  await origStart();
-  if (running) await requestWakeLock();
-};
-
-const origStop = stopSession;
-stopSession = function () {
-  origStop();
-  releaseWakeLock();
-};
-
-document.addEventListener("visibilitychange", async () => {
-  if (!document.hidden && running) await requestWakeLock();
-});
-
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js").catch(() => {});
-  });
-}
   </script>
 </body>
 </html>
