@@ -1,0 +1,17 @@
+{
+  "name": "သဲအင်းဂူ အာနာပါန",
+  "short_name": "အာနာပါန",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#07111a",
+  "theme_color": "#09131f",
+  "icons": [
+    {
+      "src": "./25A2A1F5-6479-47B1-805F-AB2732FB7F83.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
